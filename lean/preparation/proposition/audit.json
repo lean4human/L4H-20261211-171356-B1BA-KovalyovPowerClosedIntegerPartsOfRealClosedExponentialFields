@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval endpoints are strictly ordered, and the weak sign tests and closed interval admit a zero at either endpoint. The zero polynomial also satisfies the condition.",
+      "clause": "real-closed-carrier",
+      "conclusion": "The polynomial scheme is a hypothesis on the given field. The final subring must be found in that same carrier.",
+      "definitions": "Ordered ring terms in one variable with field parameters evaluate as polynomials. Conversely a polynomial with field coefficients is the evaluation of a ring term using those coefficients as parameters.",
+      "dependencies": "The polynomial representation uses field coefficients, so it expresses the entire scheme with parameters from the field in Definition 2.6.",
+      "hypotheses": "The strict order on the field is compatible with addition and multiplication. Definition 2.6 supplies the indicated intermediate value scheme in this ordered field.",
+      "nonvacuity": "The ordered real field satisfies this scheme by continuity of polynomials and the intermediate value theorem.",
+      "quantifiers": "The target quantifies over the carrier, its compatible ordered field structure and its exponential. Every polynomial over that carrier and every ordered endpoint pair are tested in the real closedness hypothesis.",
+      "scope_and_credit": "Kovalyov uses this real closed field scheme in Definition 2.6 and restricts Question 5.5 to real closed exponential fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain of the exponential includes zero and negative inputs. Its inverse is restricted to the positive elements, with exponential of zero equal to one by the multiplicative law and positivity.",
+      "clause": "exponential-field-axioms",
+      "conclusion": "The four conditions make the supplied function the exponential of the given field, and determine the inverse used in its binary power operation.",
+      "definitions": "The exponential is a function from the field to itself with strictly positive image. Strict increase and surjectivity identify the inverse on the positive elements.",
+      "dependencies": "Strict increase on a linear order gives injectivity, and the positive image and positive surjectivity together give the precise domain of the inverse.",
+      "hypotheses": "Definition 2.16 requires positivity, the additive to multiplicative law, strict increase and surjectivity onto the positive elements.",
+      "nonvacuity": "The usual real exponential gives a positive, strictly increasing map that takes sums to products and is onto the positive real numbers.",
+      "quantifiers": "Positivity holds at each field element, the multiplicative identity for sums holds at every pair of field elements, and surjectivity ranges over all strictly positive field elements.",
+      "scope_and_credit": "These are Kovalyov’s exponential field axioms from Definition 2.16, with the logarithm convention in the subsequent remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole field is the domain of the bound, including zero and negative elements. Equality is allowed and occurs at zero for the usual exponential.",
+      "clause": "first-order-lower-bound",
+      "conclusion": "Under this bound and the real closed exponential field assumptions, the target asks for an integer part closed under binary powers.",
+      "definitions": "One plus the input is the degree one Taylor polynomial for the exponential at zero. The order tests compare elements of the ambient field.",
+      "dependencies": "This hypothesis uses the field order and the same exponential map that determines the power operation. The proposed statement assumes the degree one bound.",
+      "hypotheses": "The hypothesis is the weak lower bound on the exponential, written in Lean with one plus the input on the left of the weak inequality.",
+      "nonvacuity": "The usual real exponential obeys the stated tangent line lower bound on the whole real line, so there is an admissible field and exponential.",
+      "quantifiers": "The inequality is quantified over every element of the chosen field. The subring witness is sought after the field and exponential have been fixed.",
+      "scope_and_credit": "Question 5.5 of the first version explicitly assumes this particular linear lower bound in its existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints zero and one satisfy their respective weak inequalities. Strictly intermediate elements are excluded from the subring.",
+      "clause": "discrete-unital-subring",
+      "conclusion": "Every subring member lies at or below zero or at or above one, exactly the discrete order condition.",
+      "definitions": "The Lean subring includes the ambient zero and one and is closed under addition, subtraction and multiplication. Membership and the field order give the induced ordered ring.",
+      "dependencies": "The subring supplies the common domain for the integer part witnesses and for the two nonnegative arguments used in the closure property.",
+      "hypotheses": "The ambient field is linearly ordered and all tests on subring elements use that given order. The subring is the existential witness.",
+      "nonvacuity": "The ordinary integers embedded in the real field exemplify a discretely ordered unital subring with the prescribed endpoints.",
+      "quantifiers": "For every admissible field and exponential the conclusion supplies one subring. Discreteness quantifies over every element of that subring.",
+      "scope_and_credit": "Definition 2.3 supplies the discreteness axiom, and Definition 2.11 uses a discretely ordered subring with the inherited order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative inputs are covered. An input already in the subring can serve as its own witness, and the strict upper inequality excludes the successor endpoint.",
+      "clause": "integer-part-bounds",
+      "conclusion": "The witness is at most the input, and the input is strictly smaller than the witness plus one. Together these are Definition 2.11.",
+      "definitions": "The defining interval for an integer part is closed at the chosen lower endpoint and open at its successor in the field order.",
+      "dependencies": "Discreteness ensures uniqueness of an integer part when it exists. The definition requires existence, which is precisely the field-wide condition in Lean.",
+      "hypotheses": "The witness belongs to the discretely ordered unital subring already quantified in the target. Its successor is computed using the ambient one.",
+      "nonvacuity": "The ordinary floor of a real number lies in the embedded integers and has the required weak lower and strict upper bounds.",
+      "quantifiers": "For each element of the entire field there is a member of the one previously chosen subring, and that member may depend on the field element.",
+      "scope_and_credit": "Definition 2.11 of Kovalyov’s preprint gives this floor condition as part of the concept used by Question 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive bases use the first branch for any exponent. A zero base with zero exponent uses the second branch, while a negative base or a zero base with nonzero exponent uses the third branch.",
+      "clause": "total-power",
+      "conclusion": "For every base and exponent exactly one value satisfies the graph, so the relation presents the total power function of Definition 2.18.",
+      "definitions": "At a positive base the unique logarithm witness determines the exponential of its product with the exponent. Zero to zero has value one, and every other case with nonpositive base has value zero.",
+      "dependencies": "The three base and exponent cases are exhaustive and disjoint, and strict monotonicity makes the inverse of the exponential single valued.",
+      "hypotheses": "Surjectivity onto the positive part gives a logarithm witness whenever the base is positive. Strict increase makes the witness unique.",
+      "nonvacuity": "Each branch is defined over the given field. Positivity and surjectivity give a value for a positive base, and every other base receives one of the field constants.",
+      "quantifiers": "The graph is defined for base, exponent and value in the field. The positive base branch quantifies existentially over a logarithm witness in the same field.",
+      "scope_and_credit": "Kovalyov specifies all three branches in Definition 2.18. The Lean graph makes those conventions available to the closure condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is an allowed input. The zero base gives one at zero exponent and zero at positive exponent, and both constants belong to the unital subring.",
+      "clause": "nonnegative-binary-power-closure",
+      "conclusion": "Every value of the power graph at these inputs belongs to the subring and is nonnegative, which is closure under binary powers.",
+      "definitions": "The nonnegative part consists of the members of the subring that are at least zero in the inherited field order. The two conjuncts on the output express exactly this membership.",
+      "dependencies": "The closure property uses the same subring as the floor condition and depends on the total graph in Definition 2.18.",
+      "hypotheses": "The two inputs obey both the subring membership and the weak order tests. The graph supplies their power computed with the given exponential.",
+      "nonvacuity": "The nonnegative part contains zero and one. For each admissible pair the graph gives a unique output, so the implication tests an actual power value.",
+      "quantifiers": "The base and exponent independently range over the nonnegative part of the same witness subring. The output variable ranges over the field, subject to the power graph.",
+      "scope_and_credit": "Kovalyov defines this closure on the nonnegative part in Definition 2.19 and asks for the existence of such an integer part in Question 5.5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c37ef3aebd869c5ec863934a0ab4be109d73a01fb82bc6683ec1e825b6e4f95b",
+  "repository": "lean4human/L4H-20261211-171356-B1BA-KovalyovPowerClosedIntegerPartsOfRealClosedExponentialFields",
+  "reviewer_operation": "site-review-Ab_2ucDDAE621LOMHXGEuuPrnXYgD-uS6fNTiv9lm0c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen question gives the whole of Question 5.5 as an affirmative universal implication. The seven anchors cover the ambient real closed field, the four exponential field axioms, the global first order Taylor bound, the existential discrete unital subring, the floor witnesses, the total power convention and closure on the nonnegative part of that subring. These conditions account for the original quantifiers, the defining cases and the requested conclusion in the same field. The paper attributes the open question to Kovalyov and cites Ressayre’s result as motivation.",
+  "source_digest": "7afb131bf9fe69153a409491074f05affc0d7a8aca5543177469c43fc16ad8bd",
+  "target_id": "proposition"
+}
