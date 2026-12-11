@@ -24,6 +24,30 @@
           "value": "本题询问一阶指数下界能否保证每个实闭指数域都具有对二元幂运算封闭的整数部分。这类整数部分把指数域与带幂运算的弱算术模型联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The real closed field scheme allows zeros at the endpoints. The lower Taylor bound is weak, the floor upper endpoint is strict, and the power graph includes both of the specified zero base cases.",
+        "correspondence": {
+          "conclusion": "For the given field and exponential there exists a discretely ordered unital subring. It gives a floor witness to every field element, and the nonnegative members are closed under the binary power induced by that exponential.",
+          "correspondence": "Lean expresses the real closed field scheme with polynomials over the field and uses a total graph for the source power function. Subring membership and the inherited order express the integer part and closure using one witness.",
+          "definitions": "Definitions 2.3, 2.6, 2.11, 2.16, 2.18 and 2.19 give discreteness, real closedness, the integer part bounds, exponential fields, total powers and power closure. Section 2.1 fixes the nonnegative part of a ring.",
+          "hypotheses": "The ambient field has a compatible linear order and satisfies the polynomial intermediate value scheme. Its exponential satisfies positivity, the additive to multiplicative law, strict increase, surjectivity onto positive elements and the linear lower bound everywhere.",
+          "reviewer": "site-review-Ab_2ucDDAE621LOMHXGEuuPrnXYgD-uS6fNTiv9lm0c",
+          "scope": "The target fixes the affirmative statement of the independently numbered Question 5.5. Question 5.4 concerns the Bernoulli inequality from finite Taylor bounds, and Ressayre’s cited existence result concerns exponential integer parts.",
+          "source_statement": "Question 5.5 in Section Five of Konstantin Kovalyov’s first preprint version asks whether every real closed exponential field satisfying the first order Taylor lower bound has an integer part closed under binary powers."
+        },
+        "dependencies": "The exponential has an inverse on the positive elements by strict increase and surjectivity. Lean uses that inverse through its graph and invokes no previously established answer to this existence question.",
+        "domains": "The field order supplies all inequalities. Field elements include negative inputs to the exponential and negative inputs to the floor condition. Both power arguments belong to the nonnegative part of the existential subring.",
+        "evidence": {
+          "audit_sha256": "25d3dccb1372c0efe8d64160f0822bb6ff04ca457b3fe1a691820b68cc3ac8e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c37ef3aebd869c5ec863934a0ab4be109d73a01fb82bc6683ec1e825b6e4f95b"
+        },
+        "nonvacuity": "The real numbers with their usual exponential satisfy the hypotheses, and the embedded integers illustrate the floor and power closure conditions in that field. Existence for arbitrary admissible fields is the question.",
+        "preparer": "site-publication-73af667510a4d74d50412a4734af797e12a6081a",
+        "reviewer": "site-review-Ab_2ucDDAE621LOMHXGEuuPrnXYgD-uS6fNTiv9lm0c",
+        "source_sha256": "7afb131bf9fe69153a409491074f05affc0d7a8aca5543177469c43fc16ad8bd",
+        "target_digest": "798e1768ce56e0f1b92bb9049ccbef35a768f46d7cb9aa7b1e7e264238a13092"
+      },
       "source": {
         "authors": [
           "Konstantin Kovalyov"
@@ -34,7 +58,7 @@
         "revision": "73af667510a4d74d50412a4734af797e12a6081a",
         "sha256": "7afb131bf9fe69153a409491074f05affc0d7a8aca5543177469c43fc16ad8bd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "798e1768ce56e0f1b92bb9049ccbef35a768f46d7cb9aa7b1e7e264238a13092"
     }
   }
