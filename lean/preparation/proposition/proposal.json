@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field $F$ is real closed with its field order.",
+      "id": "real-closed-carrier",
+      "lean_fragment": "  ∀ (F : Type u) [Field F] [LinearOrder F] [IsStrictOrderedRing F]\n    (exp : F → F),\n    (∀ (p : Polynomial F) (a b : F), a < b → p.eval a ≤ 0 → 0 ≤ p.eval b →\n      ∃ c : F, a ≤ c ∧ c ≤ b ∧ p.eval c = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\exp\\colon F\\to F$ satisfies $\\exp(t)>0$ for every $t\\in F$, satisfies $\\exp(s+t)=\\exp(s)\\exp(t)$ for every $s,t\\in F$, is strictly increasing, and maps onto $\\{u\\in F:u>0\\}$. Its inverse on this positive set is $\\log$.",
+      "id": "exponential-field-axioms",
+      "lean_fragment": "    (∀ x : F, 0 < exp x) →\n    (∀ x y : F, exp (x + y) = exp x * exp y) →\n    StrictMono exp →\n    (∀ x : F, 0 < x → ∃ t : F, exp t = x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every real closed exponential field $(F,\\exp)$ satisfying $\\forall t\\in F,\\ \\exp(t)\\ge 1+t$ have an $x^y$-integer part?",
+      "id": "linear-exponential-lower-bound",
+      "lean_fragment": "    (∀ x : F, 1 + x ≤ exp x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a discretely ordered unital subring $M\\subseteq F$",
+      "id": "discrete-unital-subring",
+      "lean_fragment": "    ∃ M : Subring F,\n      (∀ m : F, m ∈ M → m ≤ 0 ∨ 1 ≤ m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $r\\in F$ has some $m\\in M$ with $m\\le r<m+1$",
+      "id": "integer-part-bounds",
+      "lean_fragment": "      (∀ r : F, ∃ m : F, m ∈ M ∧ m ≤ r ∧ r < m + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order on $M$ is inherited from $F$. Discreteness means that each $m\\in M$ satisfies $m\\le 0$ or $1\\le m$. Write $M^+=\\{m\\in M:0\\le m\\}$. The total power operation on $F$ is\n$$\na^b=\\begin{cases}\n\\exp(b\\log a) & \\text{if } a>0,\\\\\n1 & \\text{if } a=b=0,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "total-power",
+      "lean_fragment": "    let powerGraph : F → F → F → Prop := fun x y z =>\n      (0 < x ∧ ∃ t : F, exp t = x ∧ z = exp (y * t)) ∨\n      (x = 0 ∧ y = 0 ∧ z = 1) ∨\n      (x ≤ 0 ∧ (x ≠ 0 ∨ y ≠ 0) ∧ z = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a^b\\in M^+$ for all $a,b\\in M^+$",
+      "id": "nonnegative-binary-power-closure",
+      "lean_fragment": "      (∀ x y z : F, x ∈ M → 0 ≤ x → y ∈ M → 0 ≤ y →\n        powerGraph x y z → z ∈ M ∧ 0 ≤ z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-baeb32aeff7391791d24920def3a8aa0db603171",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the given ordered field and exponential, the linear lower bound, and the existence in that field of one discretely ordered unital subring with both the integer part property and closure under binary powers.",
+      "credit": "Konstantin Kovalyov posed this question in the fifth section of the first version of his December 2026 preprint. His discussion credits Jean-Pierre Ressayre for the existence of exponential integer parts under the earlier growth assumptions.",
+      "motivation": "Ressayre’s existence theorem for exponential integer parts motivates asking whether every real closed exponential field satisfying the first order Taylor lower bound contains an integer part closed under binary powers of its nonnegative elements.",
+      "statement": "Does every real closed exponential field $(F,\\exp)$ satisfying $\\forall t\\in F,\\ \\exp(t)\\ge 1+t$ have an $x^y$-integer part? In other words, does there exist a discretely ordered unital subring $M\\subseteq F$ such that every $r\\in F$ has some $m\\in M$ with $m\\le r<m+1$, and such that $a^b\\in M^+$ for all $a,b\\in M^+$?",
+      "title": "Kovalyov’s question on power-closed integer parts of real closed exponential fields"
+    },
+    "zh": {
+      "contribution": "形式化陈述给定有序域及其指数函数，要求指数函数满足一阶泰勒下界，并要求在该域内找到同一个离散有序含幺子环，使它同时满足整数部分的取整条件和非负元素的二元幂封闭条件。",
+      "credit": "康斯坦丁·科瓦廖夫在二零二六年十二月的预印本第一版第五节提出本题。他在讨论中引用了让－皮埃尔·雷赛尔关于满足相应增长条件时指数整数部分存在的定理。",
+      "motivation": "雷赛尔关于指数整数部分的存在定理启发了这个问题，即每个满足一阶泰勒下界的实闭指数域是否都有一个整数部分，其非负元素对二元幂运算封闭。",
+      "statement": "是否每个满足 $\\forall t\\in F,\\ \\exp(t)\\ge 1+t$ 的实闭指数域 $(F,\\exp)$ 都有一个 $x^y$-整数部分？也就是说，是否存在一个离散有序含幺子环 $M\\subseteq F$，使得对每个 $r\\in F$ 都存在 $m\\in M$ 满足 $m\\le r<m+1$，并且对所有 $a,b\\in M^+$ 都有 $a^b\\in M^+$？",
+      "title": "科瓦廖夫关于实闭指数域中对幂运算封闭的整数部分的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-171356-B1BA-KovalyovPowerClosedIntegerPartsOfRealClosedExponentialFields",
+  "review_scope": {
+    "boundary_cases": "The floor interval includes its lower endpoint and excludes its upper endpoint. Nonnegative includes zero. The separately defined zero to the zero power is one, and the other nonpositive base cases give zero.",
+    "correspondence": {
+      "conclusion": "One unital subring of the given field has discrete inherited order, an integer part for every field element, and nonnegative members closed under the total binary power induced by the given exponential.",
+      "correspondence": "The universally bound carrier and exponential precede the existential subring. The existential logarithm in the graph is uniquely determined on positive inputs by the exponential axioms, and the remaining branches specify zero and one.",
+      "definitions": "Definitions 2.3, 2.6, 2.11, 2.16, 2.18 and 2.19 give the discrete order, real closedness scheme, integer part, exponential field, total binary power and closure under that power.",
+      "hypotheses": "The ordered field is real closed via polynomial intermediate values. The exponential is positive, takes sums to products, is strictly increasing, reaches every positive field element, and satisfies the linear lower bound at every input.",
+      "reviewer": "site-review-pSYiVpfjYa4K1e4OTGw51UYMEeJRQPo8qWABcQ7XZQE",
+      "scope": "The proposition fixes the affirmative direction of the exact question over each given field. The replacement names the universe of the carrier and preserves all mathematical quantifiers and conditions.",
+      "source_statement": "Question 5.5 of Konstantin Kovalyov’s arXiv first version asks whether every real closed exponential field satisfying the universal linear exponential lower bound admits a power closed integer part."
+    },
+    "dependencies": "The Lean statement imports Mathlib for polynomial evaluation and unital subrings. The source uses the ordered ring definitions and exponential field axioms in Section Two to specify Question Five dot Five.",
+    "domains": "The field and the exponential map range over their full ordered field domains. The closure clause ranges over both nonnegative members of the same subring, with graph output in the ambient field.",
+    "nonvacuity": "The usual exponential on the real numbers satisfies the field assumptions and the universal linear lower bound. The standard integers embedded there give a concrete instance of a subring satisfying the required properties.",
+    "preparer": "site-publication-baeb32aeff7391791d24920def3a8aa0db603171",
+    "reviewer": "site-review-pSYiVpfjYa4K1e4OTGw51UYMEeJRQPo8qWABcQ7XZQE",
+    "source_sha256": "ffe02c404cec186cbdb967b42ed684a4315909b64798e3735da5741ae5fd6318",
+    "target_digest": "13e8397b177c694b9473e64c0925d475eb5a519b382014f0f6ad6485a327c6d2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Konstantin Kovalyov"
+    ],
+    "locator": "Section Five, Question Five dot Five. 第五节，问题五点五。",
+    "path": "README.md",
+    "prior_credit": "Konstantin Kovalyov posed the question in the first version of the preprint and cited Jean-Pierre Ressayre’s existence theorem for exponential integer parts as its motivation.",
+    "revision": "baeb32aeff7391791d24920def3a8aa0db603171",
+    "sha256": "ffe02c404cec186cbdb967b42ed684a4315909b64798e3735da5741ae5fd6318"
+  },
+  "source_digest": "ffe02c404cec186cbdb967b42ed684a4315909b64798e3735da5741ae5fd6318",
+  "sources": {
+    "README.md": {
+      "sha256": "ffe02c404cec186cbdb967b42ed684a4315909b64798e3735da5741ae5fd6318"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] [LinearOrder F] [IsStrictOrderedRing F]\n    (exp : F → F),\n    (∀ (p : Polynomial F) (a b : F), a < b → p.eval a ≤ 0 → 0 ≤ p.eval b →\n      ∃ c : F, a ≤ c ∧ c ≤ b ∧ p.eval c = 0) →\n    (∀ x : F, 0 < exp x) →\n    (∀ x y : F, exp (x + y) = exp x * exp y) →\n    StrictMono exp →\n    (∀ x : F, 0 < x → ∃ t : F, exp t = x) →\n    (∀ x : F, 1 + x ≤ exp x) →\n    let powerGraph : F → F → F → Prop := fun x y z =>\n      (0 < x ∧ ∃ t : F, exp t = x ∧ z = exp (y * t)) ∨\n      (x = 0 ∧ y = 0 ∧ z = 1) ∨\n      (x ≤ 0 ∧ (x ≠ 0 ∨ y ≠ 0) ∧ z = 0)\n    ∃ M : Subring F,\n      (∀ m : F, m ∈ M → m ≤ 0 ∨ 1 ≤ m) ∧\n      (∀ r : F, ∃ m : F, m ∈ M ∧ m ≤ r ∧ r < m + 1) ∧\n      (∀ x y z : F, x ∈ M → 0 ≤ x → y ∈ M → 0 ≤ y →\n        powerGraph x y z → z ∈ M ∧ 0 ≤ z)\n",
+    "state": "preparing",
+    "target_digest": "13e8397b177c694b9473e64c0925d475eb5a519b382014f0f6ad6485a327c6d2"
+  },
+  "target_id": "proposition"
+}
