@@ -31,11 +31,11 @@
         "locator": "Section Five, Question Five dot Five. 第五节，问题五点五。",
         "path": "README.md",
         "prior_credit": "Konstantin Kovalyov posed the question in the first version of the preprint and cited Jean-Pierre Ressayre’s existence theorem for exponential integer parts as its motivation.",
-        "revision": "73af667510a4d74d50412a4734af797e12a6081a",
-        "sha256": "7afb131bf9fe69153a409491074f05affc0d7a8aca5543177469c43fc16ad8bd"
+        "revision": "baeb32aeff7391791d24920def3a8aa0db603171",
+        "sha256": "ffe02c404cec186cbdb967b42ed684a4315909b64798e3735da5741ae5fd6318"
       },
       "state": "preparing",
-      "target_digest": "798e1768ce56e0f1b92bb9049ccbef35a768f46d7cb9aa7b1e7e264238a13092"
+      "target_digest": "13e8397b177c694b9473e64c0925d475eb5a519b382014f0f6ad6485a327c6d2"
     }
   }
 }
