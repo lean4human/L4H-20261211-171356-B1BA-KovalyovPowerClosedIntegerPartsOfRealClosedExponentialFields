@@ -28,3 +28,17 @@ The portal freezes the statement below and registers the exact [Lean target](../
     0 & \text{otherwise}.
     \end{cases}
     $$
+
+## Source attribution
+
+Authors: Konstantin Kovalyov
+
+Location: Section Five, Question Five dot Five. 第五节，问题五点五。
+
+Konstantin Kovalyov posed the question in the first version of the preprint and cited Jean-Pierre Ressayre’s existence theorem for exponential integer parts as its motivation.
+
+Previous manuscript commit: `73af667510a4d74d50412a4734af797e12a6081a`
+
+## 中文题面
+
+是否每个满足 $\forall t\in F,\ \exp(t)\ge 1+t$ 的实闭指数域 $(F,\exp)$ 都有一个 $x^y$-整数部分？也就是说，是否存在一个离散有序含幺子环 $M\subseteq F$，使得对每个 $r\in F$ 都存在 $m\in M$ 满足 $m\le r<m+1$，并且对所有 $a,b\in M^+$ 都有 $a^b\in M^+$？

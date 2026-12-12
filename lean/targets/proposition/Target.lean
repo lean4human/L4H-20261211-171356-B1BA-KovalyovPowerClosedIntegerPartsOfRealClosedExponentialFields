@@ -1,7 +1,9 @@
 import Mathlib
 
+universe u
+
 def wishpool_target_prop : Prop :=
-  ∀ (F : Type _) [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  ∀ (F : Type u) [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     (exp : F → F),
     (∀ (p : Polynomial F) (a b : F), a < b → p.eval a ≤ 0 → 0 ≤ p.eval b →
       ∃ c : F, a ≤ c ∧ c ≤ b ∧ p.eval c = 0) →
