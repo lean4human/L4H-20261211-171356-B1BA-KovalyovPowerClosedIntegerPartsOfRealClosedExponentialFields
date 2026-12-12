@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoints must be distinct and ordered. Either allowed weak sign may be equality, with the corresponding endpoint a valid zero in the closed interval.",
+      "clause": "real-closed-carrier",
+      "conclusion": "The bracketed zero is the conclusion of the real closedness hypothesis. This hypothesis is used before asking for any subring.",
+      "definitions": "Parameterized ordered ring terms evaluate as polynomials. Conversely, the finitely many coefficients of each field polynomial can be taken as parameters of an ordered ring term.",
+      "dependencies": "Polynomial evaluation expresses exactly the polynomial functions associated to ordered ring terms with parameters in the field.",
+      "hypotheses": "The field, linear order and strict ordered ring instances give an ordered field. For every polynomial the endpoint signs must straddle zero in the orientation in Definition 2.6.",
+      "nonvacuity": "The usual real field satisfies the intermediate value scheme for polynomials and supports the usual exponential.",
+      "quantifiers": "At arbitrary universe level the target first quantifies over the field and its compatible linear order. The intermediate value hypothesis ranges over all field polynomials and ordered endpoints.",
+      "scope_and_credit": "Kovalyov specifies real closedness by this scheme. The replacement makes the carrier universe explicit throughout the same proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every input, including zero and negatives, has positive exponential. The additive law at zero and positivity yield exponential of zero equal to one.",
+      "clause": "exponential-field-axioms",
+      "conclusion": "The exponential is the map fixed by the initial quantifier and the same map is used to define power on the field.",
+      "definitions": "The four properties realize the paper’s exponential function as an order preserving bijection from the additive field to its positive multiplicative group.",
+      "dependencies": "Strict increase implies injectivity and hence the uniqueness of the preimage supplied for every positive base of a power.",
+      "hypotheses": "The codomain of the Lean map is the ambient field. Positivity confines its image to the positive elements, and the preimage axiom gives the full positive image.",
+      "nonvacuity": "The usual real exponential is positive, strictly increasing, maps sums to products and is onto the positive real numbers.",
+      "quantifiers": "Positivity is universal on the field, the homomorphism law is universal in two field inputs, and strict increase compares every ordered pair. Surjectivity supplies a preimage for each positive field element.",
+      "scope_and_credit": "The four clauses follow Definition 2.16 under the field order and precede the additional linear lower bound in Question 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes negative inputs and zero. Equality is permitted, in particular at zero.",
+      "clause": "linear-exponential-lower-bound",
+      "conclusion": "This premise delimits the fields for which the proposition asks for a subring witnessing the desired integer part.",
+      "definitions": "The first Taylor polynomial is one plus its argument in the ordinary field operations, with the exponential on the other side of the weak inequality.",
+      "dependencies": "The formal inequality uses one and addition from the ordered field, and its direction is the same as the source inequality.",
+      "hypotheses": "The lower bound is a separate premise alongside the exponential field axioms and uses degree one.",
+      "nonvacuity": "The usual real exponential satisfies the tangent line inequality at zero for all real inputs.",
+      "quantifiers": "The inequality ranges over every element of the field, with the inequality evaluated using that field’s given exponential and order.",
+      "scope_and_credit": "The single first order Taylor lower bound is the full additional assumption stated in Kovalyov’s Question 5.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero satisfies the first disjunct and one satisfies the second. The disjunction excludes every strictly intermediate positive member.",
+      "clause": "discrete-unital-subring",
+      "conclusion": "The witness has the inherited discrete order and is the same subring used for the floor and power conditions.",
+      "definitions": "A Lean subring includes zero and one and is closed under ring operations. The field order restricts to its carrier and the displayed disjunction means one is the least positive member.",
+      "dependencies": "The field operations and order supply the inherited ring and order on the chosen subring.",
+      "hypotheses": "Membership in the subring is the only additional local premise in the discrete order condition.",
+      "nonvacuity": "The integers embedded in the real field give a concrete unital subring with this order condition.",
+      "quantifiers": "After the field and exponential are fixed, the conclusion chooses a single subring. The discrete order condition ranges over all its members.",
+      "scope_and_credit": "The discrete order is Definition 2.3 and its use for an integer part comes from Definition 2.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A field element that is a subring member may be its own floor. Negative field elements are included, and equality at the upper endpoint is excluded.",
+      "clause": "integer-part-bounds",
+      "conclusion": "The chosen subring has a member at or below each field element and within a distance strictly less than one.",
+      "definitions": "The integer part condition is membership in the subring together with a weak lower bound and a strict upper bound one unit above the witness.",
+      "dependencies": "The interval endpoints use the ambient field operations and the unit shared by the subring.",
+      "hypotheses": "The quantified field element is arbitrary. The field order and the subring membership predicate govern the witness.",
+      "nonvacuity": "For the usual real field with its integer subring, the usual floor gives this witness for every real number.",
+      "quantifiers": "For each field element the statement gives an existential witness in the already selected subring. The same subring is used for every field element.",
+      "scope_and_credit": "The two relations in the target are the endpoint relations from Kovalyov’s Definition 2.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph treats zero raised to zero separately. Negative bases and zero bases with nonzero exponent use the last branch, which also covers negative exponents at zero.",
+      "clause": "total-power",
+      "conclusion": "For every pair of field inputs the graph picks exactly the output of the total power in the manuscript.",
+      "definitions": "The three graph branches encode the exponential of the exponent times the logarithm for a positive base, one at a pair of zeros, and zero for the remaining pairs.",
+      "dependencies": "The only inverse used is for a positive element, where the exponential assumptions already give existence and uniqueness.",
+      "hypotheses": "Surjectivity onto positive elements supplies the logarithm and strict increase makes it unique. The trichotomy of the field order separates positive and nonpositive bases.",
+      "nonvacuity": "Every pair has an output. In particular the two constant branches are realized already by zero and one in the field.",
+      "quantifiers": "The graph is defined on all base and exponent pairs in the field. In the positive base branch there exists a field element whose exponential is the base.",
+      "scope_and_credit": "Kovalyov gives all three cases in Definition 2.18, including the totalization outside the ordinary positive base domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closure includes zero as base or exponent. The special power at two zeros is one, and a zero base with positive exponent gives zero.",
+      "clause": "nonnegative-binary-power-closure",
+      "conclusion": "The result must also belong to the subring and be nonnegative, which is closure of the nonnegative part under binary powers.",
+      "definitions": "The positive superscript denotes the nonnegative part, including zero. The graph identifies the value of the specified total ambient power.",
+      "dependencies": "The earlier power graph is total and single valued, so the graph implication requires actual closure for every eligible pair.",
+      "hypotheses": "The base and exponent must each belong to the same subring and be nonnegative. The graph relation connects that pair to the candidate result.",
+      "nonvacuity": "The power of a nonnegative ordinary integer by a nonnegative ordinary integer supplies the standard instance, with the specified value at two zeros.",
+      "quantifiers": "The base and exponent run independently over the nonnegative members of the chosen subring. The result clause applies to every output given by the power graph.",
+      "scope_and_credit": "Definition 2.19 is the source of binary power closure. Ressayre’s exponential integer parts are credited as motivation in the paper’s discussion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1e0b66ea094552afda101e7e04f32bbbd220e63b1887df5f90b5feb52d358d5",
+  "repository": "lean4human/L4H-20261211-171356-B1BA-KovalyovPowerClosedIntegerPartsOfRealClosedExponentialFields",
+  "reviewer_operation": "site-review-pSYiVpfjYa4K1e4OTGw51UYMEeJRQPo8qWABcQ7XZQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kovalyov’s Question 5.5 universally ranges over the given real closed exponential field satisfying the first order Taylor lower bound. Definition 2.6 and Definition 2.16 give the field and exponential assumptions. Definitions 2.3, 2.11, 2.18 and 2.19 supply the discrete order, the full floor condition, the three cases of the total power and closure of the nonnegative part of one unital subring. Every condition appears in the frozen target and the frozen manuscript. Theorems 2.20 and 4.1 characterize which arithmetic structures can be realized in some ambient field. Question 5.5 requires existence of a subring in each field already fixed by the hypotheses.",
+  "source_digest": "ffe02c404cec186cbdb967b42ed684a4315909b64798e3735da5741ae5fd6318",
+  "target_id": "proposition"
+}

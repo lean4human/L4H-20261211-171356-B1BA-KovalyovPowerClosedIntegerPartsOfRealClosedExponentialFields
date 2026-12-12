@@ -24,6 +24,30 @@
           "value": "本题询问一阶指数下界能否保证每个实闭指数域都具有对二元幂运算封闭的整数部分。这类整数部分把指数域与带幂运算的弱算术模型联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The floor interval includes its lower endpoint and excludes its upper endpoint. Nonnegative includes zero. The separately defined zero to the zero power is one, and the other nonpositive base cases give zero.",
+        "correspondence": {
+          "conclusion": "One unital subring of the given field has discrete inherited order, an integer part for every field element, and nonnegative members closed under the total binary power induced by the given exponential.",
+          "correspondence": "The universally bound carrier and exponential precede the existential subring. The existential logarithm in the graph is uniquely determined on positive inputs by the exponential axioms, and the remaining branches specify zero and one.",
+          "definitions": "Definitions 2.3, 2.6, 2.11, 2.16, 2.18 and 2.19 give the discrete order, real closedness scheme, integer part, exponential field, total binary power and closure under that power.",
+          "hypotheses": "The ordered field is real closed via polynomial intermediate values. The exponential is positive, takes sums to products, is strictly increasing, reaches every positive field element, and satisfies the linear lower bound at every input.",
+          "reviewer": "site-review-pSYiVpfjYa4K1e4OTGw51UYMEeJRQPo8qWABcQ7XZQE",
+          "scope": "The proposition fixes the affirmative direction of the exact question over each given field. The replacement names the universe of the carrier and preserves all mathematical quantifiers and conditions.",
+          "source_statement": "Question 5.5 of Konstantin Kovalyov’s arXiv first version asks whether every real closed exponential field satisfying the universal linear exponential lower bound admits a power closed integer part."
+        },
+        "dependencies": "The Lean statement imports Mathlib for polynomial evaluation and unital subrings. The source uses the ordered ring definitions and exponential field axioms in Section Two to specify Question Five dot Five.",
+        "domains": "The field and the exponential map range over their full ordered field domains. The closure clause ranges over both nonnegative members of the same subring, with graph output in the ambient field.",
+        "evidence": {
+          "audit_sha256": "cda04f9a16a6c66d2b5d1f5e2aba2f01fce067a86855f650308ed37f156c9685",
+          "owner_pull_request": 2,
+          "proposal_sha256": "b1e0b66ea094552afda101e7e04f32bbbd220e63b1887df5f90b5feb52d358d5"
+        },
+        "nonvacuity": "The usual exponential on the real numbers satisfies the field assumptions and the universal linear lower bound. The standard integers embedded there give a concrete instance of a subring satisfying the required properties.",
+        "preparer": "site-publication-baeb32aeff7391791d24920def3a8aa0db603171",
+        "reviewer": "site-review-pSYiVpfjYa4K1e4OTGw51UYMEeJRQPo8qWABcQ7XZQE",
+        "source_sha256": "ffe02c404cec186cbdb967b42ed684a4315909b64798e3735da5741ae5fd6318",
+        "target_digest": "13e8397b177c694b9473e64c0925d475eb5a519b382014f0f6ad6485a327c6d2"
+      },
       "source": {
         "authors": [
           "Konstantin Kovalyov"
@@ -34,7 +58,7 @@
         "revision": "baeb32aeff7391791d24920def3a8aa0db603171",
         "sha256": "ffe02c404cec186cbdb967b42ed684a4315909b64798e3735da5741ae5fd6318"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13e8397b177c694b9473e64c0925d475eb5a519b382014f0f6ad6485a327c6d2"
     }
   }
